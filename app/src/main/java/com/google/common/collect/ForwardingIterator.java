@@ -1,0 +1,32 @@
+package com.google.common.collect;
+
+import com.google.common.annotations.GwtCompatible;
+import java.util.Iterator;
+
+/* JADX WARN: Classes with same name are omitted, all sources:
+  classes.dex
+  classes3.dex
+ */
+/* JADX INFO: loaded from: classes.dex */
+@GwtCompatible
+public abstract class ForwardingIterator<T> extends ForwardingObject implements Iterator<T> {
+    protected ForwardingIterator() {
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.google.common.collect.ForwardingObject
+    public abstract Iterator<T> delegate();
+
+    @Override // java.util.Iterator
+    public boolean hasNext() {
+        return delegate().hasNext();
+    }
+
+    public T next() {
+        return delegate().next();
+    }
+
+    public void remove() {
+        delegate().remove();
+    }
+}

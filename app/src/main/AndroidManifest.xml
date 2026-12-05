@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="70"
+    android:versionName="3.6.0"
+    package="com.lumiyaviewer.lumiya"
+    platformBuildVersionCode="26"
+    platformBuildVersionName="8.0.0">
+    <uses-sdk
+        android:minSdkVersion="21"
+        android:targetSdkVersion="34"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission-sdk-23 android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission-sdk-23 android:name="android.permission.NFC"/>
+    <uses-feature
+        android:name="android.hardware.screen.landscape"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.vr.headtracking"
+        android:required="false"
+        android:version="1"/>
+    <uses-permission android:name="org.khronos.openxr.permission.OPENXR"/>
+    <uses-permission android:name="org.khronos.openxr.permission.OPENXR_SYSTEM"/>
+    <queries>
+        <provider android:authorities="org.khronos.openxr.runtime_broker;org.khronos.openxr.system_runtime_broker"/>
+        <intent>
+            <action android:name="org.khronos.openxr.OpenXRRuntimeService"/>
+        </intent>
+        <intent>
+            <action android:name="org.khronos.openxr.OpenXRApiLayerService"/>
+        </intent>
+    </queries>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <application
+        android:theme="@style/Theme.Lumiya"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_lumiya_launcher"
+        android:name="com.lumiyaviewer.lumiya.LumiyaApp"
+        android:allowBackup="true"
+        android:installLocation="auto"
+        android:supportsRtl="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:label="@string/app_name"
+            android:name="com.lumiyaviewer.lumiya.ui.login.LoginActivity"
+            android:exported="true"
+            android:clearTaskOnLaunch="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:label="Second Life Terms of Service"
+            android:name="com.lumiyaviewer.lumiya.ui.login.TOSActivity"/>
+        <activity
+            android:label="@string/app_name"
+            android:name="com.lumiyaviewer.lumiya.ui.chat.ChatNewActivity"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:label="@string/inventory_activity_title"
+            android:icon="@drawable/inv_folder"
+            android:name="com.lumiyaviewer.lumiya.ui.inventory.InventoryActivity"/>
+        <activity
+            android:label="@string/objects_activity_title"
+            android:name="com.lumiyaviewer.lumiya.ui.objects.ObjectListNewActivity"/>
+        <activity
+            android:label="Lumiya Viewer settings"
+            android:name="com.lumiyaviewer.lumiya.ui.settings.SettingsActivity"/>
+        <activity
+            android:theme="@style/Theme.AppCompat.Dialog"
+            android:label="Lumiya Viewer: Streaming media"
+            android:name="com.lumiyaviewer.lumiya.ui.media.StreamingMediaActivity"/>
+        <activity
+            android:theme="@style/Theme.Lumiya.NoActionBar"
+            android:label="World View"
+            android:name="com.lumiyaviewer.lumiya.ui.render.WorldViewActivity"/>
+        <activity
+            android:theme="@style/Theme.Lumiya.NoActionBar"
+            android:label="VR View"
+            android:name="com.lumiyaviewer.lumiya.ui.render.OpenXRActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:label="Minimap"
+            android:name="com.lumiyaviewer.lumiya.ui.minimap.MinimapActivity"/>
+        <activity
+            android:label="Notecard"
+            android:name="com.lumiyaviewer.lumiya.ui.inventory.NotecardEditActivity"/>
+        <activity
+            android:label="Manage grids"
+            android:name="com.lumiyaviewer.lumiya.ui.grids.ManageGridsActivity"/>
+        <activity
+            android:label="Manage accounts"
+            android:name="com.lumiyaviewer.lumiya.ui.accounts.ManageAccountsActivity"/>
+        <activity
+            android:label="Search"
+            android:name="com.lumiyaviewer.lumiya.ui.search.SearchGridActivity"/>
+        <activity
+            android:label="My avatar"
+            android:name="com.lumiyaviewer.lumiya.ui.myava.MyAvatarActivity"/>
+        <activity
+            android:label="What&apos;s new"
+            android:name="com.lumiyaviewer.lumiya.ui.login.WhatsNewActivity"/>
+        <activity
+            android:theme="@style/Theme.AppCompat.Dialog"
+            android:label="@string/app_name"
+            android:name="com.lumiyaviewer.lumiya.ui.login.TeleportSLURLActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="http"/>
+                <data android:host="maps.secondlife.com"/>
+                <data android:pathPrefix="/secondlife"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="secondlife"/>
+            </intent-filter>
+        </activity>
+        <service
+            android:name="com.lumiyaviewer.lumiya.GridConnectionService"
+            android:exported="false"
+            android:foregroundServiceType="remoteMessaging"/>
+        <service
+            android:name="com.lumiyaviewer.lumiya.StreamingMediaService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"/>
+        <provider
+            android:name="android.support.v4.content.FileProvider"
+            android:exported="false"
+            android:authorities="com.lumiyaviewer.files"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"/>
+        </provider>
+        <meta-data
+            android:name="android.support.VERSION"
+            android:value="26.1.0"/>
+        <meta-data
+            android:name="android.arch.lifecycle.VERSION"
+            android:value="27.0.0-SNAPSHOT"/>
+        <service
+            android:name="com.lumiyaviewer.lumiya.voice.VoiceService"
+            android:enabled="true"
+            android:exported="false"
+            android:description="@string/app_name"/>
+        <activity
+            android:theme="@style/Theme.AppCompat.Dialog"
+            android:name="com.lumiyaviewer.lumiya.voice.VoicePermissionRequestActivity"
+            android:exported="false"
+            android:noHistory="true"/>
+        <service
+            android:name="com.lumiyaviewer.lumiya.cloud.DriveSyncService"
+            android:enabled="true"
+            android:exported="false"
+            android:description="@string/app_name">
+            <meta-data
+                android:name="com.google.android.apps.drive.APP_ID"
+                android:value="id=390492709499-g5nhgi438ilanh7a686a1kn51ubapgtp.apps.googleusercontent.com"/>
+        </service>
+        <activity
+            android:theme="@style/Theme.AppCompat.Dialog"
+            android:name="com.lumiyaviewer.lumiya.cloud.ConnectionResolutionActivity"
+            android:exported="false"
+            android:description="@string/app_name"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"/>
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version"/>
+    </application>
+</manifest>
